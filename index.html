@@ -6,13 +6,26 @@
 <title>VDTC Smart Publisher</title>
 <style>
 body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:0 auto;padding:24px 16px;color:#1d2330;background:#fff}
-h1{font-size:28px}.muted{color:#667085}a{color:#175cd3}
+h1{font-size:28px;margin-bottom:4px}.muted{color:#667085}a{color:#175cd3}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e4e7ec;margin-bottom:18px;font-weight:600}
+.yt{display:inline-block;background:#ff0000;color:#fff;font-weight:700;border-radius:6px;padding:2px 10px;font-size:14px}
+.box{border:1px solid #e4e7ec;border-radius:8px;padding:12px 16px;margin:16px 0}
 </style>
 </head>
 <body>
+<nav><a href="./">Home</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
 <h1>VDTC Smart Publisher</h1>
-<p>A private, self-hosted tool that the channel owner uses to schedule and upload their own short videos to their own YouTube channels,
-Facebook Pages and TikTok accounts for the "Vươn đến thành công" (Reach for Success) brand.</p>
+<p class="muted">by Vươn Tới Thành Công</p>
+<p>A private, self-hosted tool that the channel owner uses to schedule and upload their own short videos to their own <b>YouTube</b> channels,
+Facebook Pages and TikTok accounts for the "Vươn Tới Thành Công" (Reach for Success) brand.</p>
+
+<div class="box">
+<p style="margin:0 0 6px"><span class="yt">YouTube</span> &nbsp;<b>This app uses YouTube API Services.</b></p>
+<p style="margin:0">By using VDTC Smart Publisher you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.
+Read our <a href="privacy-policy.html">Privacy Policy</a> and the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.
+Revoke access any time at <a href="https://security.google.com/settings/security/permissions">Google security settings</a>.</p>
+</div>
+
 <p><b>How it works:</b> the owner signs in to each platform with OAuth, chooses a folder for each channel, adds a video with its title and description,
 then approves it or lets it post at a preset time. The tool uploads through the official APIs and verifies the result. Tokens stay on the owner's computer.</p>
 <p><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
