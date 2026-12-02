@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>VDTC Publisher - Đang chuyển về ứng dụng</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f7f9;color:#1d2330;margin:0;padding:48px 16px;text-align:center}
+.box{max-width:520px;margin:auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+a{color:#1a5fd0}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Đang chuyển về VDTC Auto Studio…</h2>
+<p id="msg">Trang này chỉ chuyển kết quả đăng nhập Facebook về ứng dụng đang chạy trên máy tính của bạn (localhost). Không lưu hay gửi dữ liệu đi nơi khác.</p>
+<p><a id="go" href="#">Bấm vào đây nếu trang không tự chuyển</a></p>
+</div>
+<script>
+(function () {
+  // Chỉ chuyển tiếp các tham số OAuth cần thiết về máy của chính người dùng.
+  var KEEP = ["code", "state", "error", "error_code", "error_description", "error_reason"];
+  var src = new URLSearchParams(window.location.search), out = new URLSearchParams();
+  KEEP.forEach(function (k) { if (src.has(k)) out.set(k, src.get(k)); });
+  var go = document.getElementById("go");
+  if (!out.has("code") && !out.has("error")) {
+    document.getElementById("msg").textContent = "Không có kết quả đăng nhập để chuyển. Hãy bắt đầu lại từ nút Đăng nhập trong VDTC Auto Studio.";
+    go.style.display = "none";
+    return;
+  }
+  var target = "http://localhost:8765/callback/?" + out.toString();
+  go.href = target;
+  try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
